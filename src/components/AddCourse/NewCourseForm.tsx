@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import "./NewCourseForm.css";
 
 export type Course = {
+  id: string;
   image: string;
   name: string;
   instructor: string;
@@ -54,6 +55,7 @@ export default function NewCourseForm({ onAddCourse }: NewCourseFormProps) {
     }
 
     onAddCourse({
+      id: crypto.randomUUID(),
       image,
       name: trimmedName,
       instructor: trimmedInstructor,

@@ -1,9 +1,11 @@
 
+import { useState } from "react";
 import { Link } from "react-router";
 import MainContent from "./MainContent.tsx";
 import type { Course } from "../AddCourse/NewCourseForm.tsx";
 import CourseFilter from "../../features/CourseFilter/CourseFilter.tsx";
 import { useCourseFilter } from "../../features/CourseFilter/useCourseFilter.ts";
+import CourseDetails from "../../features/CourseDetails/CourseDetails.tsx";
 
 type MainContentsProps = {
     courses: Course[];
@@ -13,6 +15,7 @@ type MainContentsProps = {
 };
 
 export default function MainContents({ courses, isLoading, error, onRetry }: MainContentsProps) {
+    const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
     const {
         filters,
         setFilters,
@@ -20,6 +23,9 @@ export default function MainContents({ courses, isLoading, error, onRetry }: Mai
         hasActiveFilters,
         resetFilters,
     } = useCourseFilter(courses);
+
+    const selectedCourse =
+        courses.find((course) => course.id === selectedCourseId) ?? null;
 
     if (isLoading) {
         return (
@@ -72,10 +78,17 @@ export default function MainContents({ courses, isLoading, error, onRetry }: Mai
             ) : (
                 <ul>
                     {filteredCourses.map((course) => (
-                        <MainContent key={course.name} {...course} />
+                        <MainContent
+                            key={course.id}
+                            {...course}
+                            isSelected={course.id === selectedCourseId}
+                            onSelect={setSelectedCourseId}
+                        />
                     ))}
                 </ul>
             )}
+
+            <CourseDetails course={selectedCourse} />
         </section>
     )
 }

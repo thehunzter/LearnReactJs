@@ -1,5 +1,6 @@
 [
   {
+    "id": "course-1",
     "image": "/images/pic1.png",
     "name": "Components",
     "instructor": "Elon Musk",
@@ -9,6 +10,7 @@
     "desc": "The fundamental building blocks of an interface, combined to create an application."
   },
   {
+    "id": "course-2",
     "image": "/images/pic2.png",
     "name": "TSX",
     "instructor": "Duong Nguyen",
@@ -18,6 +20,7 @@
     "desc": "Combines HTML and TypeScript to create dynamic, powerful user interfaces."
   },
   {
+    "id": "course-3",
     "image": "/images/pic3.png",
     "name": "Props",
     "instructor": "Bill Gates",
@@ -27,6 +30,7 @@
     "desc": "Pass data into a component to make it flexible and reusable."
   },
   {
+    "id": "course-4",
     "image": "/images/pic4.png",
     "name": "State",
     "instructor": "Jeff Bezos",
