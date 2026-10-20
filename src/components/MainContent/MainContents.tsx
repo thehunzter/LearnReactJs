@@ -2,6 +2,8 @@
 import { Link } from "react-router";
 import MainContent from "./MainContent.tsx";
 import type { Course } from "../AddCourse/NewCourseForm.tsx";
+import CourseFilter from "../../features/CourseFilter/CourseFilter.tsx";
+import { useCourseFilter } from "../../features/CourseFilter/useCourseFilter.ts";
 
 type MainContentsProps = {
     courses: Course[];
@@ -11,6 +13,14 @@ type MainContentsProps = {
 };
 
 export default function MainContents({ courses, isLoading, error, onRetry }: MainContentsProps) {
+    const {
+        filters,
+        setFilters,
+        filteredCourses,
+        hasActiveFilters,
+        resetFilters,
+    } = useCourseFilter(courses);
+
     if (isLoading) {
         return (
             <section id="core-concepts">
@@ -43,11 +53,29 @@ export default function MainContents({ courses, isLoading, error, onRetry }: Mai
 
     return (
         <section id="core-concepts">
-            <ul>
-                {courses.map((course) => (
-                    <MainContent key={course.name} {...course} />
-                ))}
-            </ul>
+            <CourseFilter
+                filters={filters}
+                hasActiveFilters={hasActiveFilters}
+                onChange={setFilters}
+                onReset={resetFilters}
+            />
+
+            {filteredCourses.length === 0 ? (
+                <div className="list-state">
+                    <p>No courses found</p>
+                    {hasActiveFilters && (
+                        <button type="button" onClick={resetFilters}>
+                            Clear search and filters
+                        </button>
+                    )}
+                </div>
+            ) : (
+                <ul>
+                    {filteredCourses.map((course) => (
+                        <MainContent key={course.name} {...course} />
+                    ))}
+                </ul>
+            )}
         </section>
     )
 }

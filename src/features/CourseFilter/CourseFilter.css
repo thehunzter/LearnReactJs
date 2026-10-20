@@ -1,0 +1,58 @@
+.course-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+}
+
+.course-filters .control {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.course-filters label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: "Roboto Condensed", sans-serif;
+  color: #a18aba;
+}
+
+.course-filters input,
+.course-filters select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #2f1d43;
+  border-radius: 6px;
+  background-color: #2f1d43;
+  color: #ebe7ef;
+  font: inherit;
+}
+
+.course-filters input:focus,
+.course-filters select:focus {
+  outline: none;
+  border-color: #7925d3;
+}
+
+.course-filters .reset-filters {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #2f1d43;
+  color: #a18aba;
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.course-filters .reset-filters:hover:not(:disabled) {
+  background-color: #7925d3;
+  color: #ebe7ef;
+}
+
+.course-filters .reset-filters:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
