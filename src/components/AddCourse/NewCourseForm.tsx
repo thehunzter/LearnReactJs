@@ -1,5 +1,5 @@
 import { useState, type SubmitEvent } from "react";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import "./NewCourseForm.css";
 
 export type Course = {

@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import MainContent from "./MainContent.tsx";
 import type { Course } from "../AddCourse/NewCourseForm.tsx";
 import CourseFilter from "../../features/CourseFilter/CourseFilter.tsx";

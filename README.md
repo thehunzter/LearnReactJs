@@ -1,76 +1,23 @@
-# React + TypeScript + Vite
+# Course Management Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React data-router dashboard using TanStack Query, React Hook Form and Zod. Course data and sessions come from the separate [mock backend](https://github.com/vunt286/reactjs-learning-backend-api).
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Run the backend on port 3000 using its README (Node.js 20+).
+2. Run `npm install`, then `npm run dev`. Open the Vite URL (normally `http://localhost:5173`).
+3. If necessary, set `VITE_API_URL` to the backend origin and configure the backend's `CORS_ORIGINS` for the frontend origin. The API requests include cookies.
 
-## React Compiler
+The demo password is `Password123!`. Accounts: `admin@demo.com`, `teacher1@demo.com`, `teacher2@demo.com`, and `student@demo.com`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Run `npm test`, `npm run lint`, and `npm run build`. The production build generates separate new, edit, detail and admin route chunks. Configure your production static host to serve `index.html` for client routes.
 
-## Expanding the ESLint configuration
+## Security
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+The backend stores session records in memory and issues short-lived access and rotating refresh **HttpOnly cookies**; the browser does not store tokens in JavaScript storage. XSS cannot read those cookies directly, but can still make authenticated requests and read or change data as the user. For production, use HTTPS and Secure cookies, a strict CSP, robust XSS and CSRF defenses, durable/revocable sessions, rate limits, and server-side authorization on every request. Frontend permissions are only a user-experience aid.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Backend authorization verification and limitation
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+With the supplied backend, a direct request bypassing the UI was tested after logging in as `student@demo.com`: `POST /courses` and `DELETE /courses/1` both returned **403**. Another instructor's private course is returned as 404 by the backend.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-# LearnReactJs
+**Known upstream defect:** at backend revision `0cae1e3a628836b7443ff80717396c8671a0d07b`, `can()` returns true for admins before checking the published-course deletion restriction. A direct `DELETE /courses/1` as admin returned **204** even though the course was published. The frontend disables this action, but that is not a security boundary. Fix the separate backend's permission check to reject published-course deletion for all roles before deploying or relying on this rule.

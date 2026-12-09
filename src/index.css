@@ -1,233 +1,48 @@
-@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&family=Roboto+Condensed:wght@400;700&display=swap");
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  font-family: "Quicksand", sans-serif;
-  line-height: 1.5;
-
-  color: #ebe7ef;
-  background: radial-gradient(#271937, #20043d);
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
-  min-height: 80rem;
-}
-
-
-
-main {
-  width: 90%;
-  max-width: 50rem;
-  margin: auto;
-}
-
-#core-concepts {
-  padding: 2rem;
-  border-radius: 6px;
-  background-color: #140524;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-}
-
-main h2 {
-  text-align: center;
-  font-family: "Roboto Condensed", sans-serif;
-  margin: 0 0 1.5rem 0;
-  color: #a18aba;
-}
-
-#core-concepts ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  gap: 2rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-#core-concepts li {
-  width: 10rem;
-  text-align: center;
-}
-
-#core-concepts li button {
-  width: 100%;
-  padding: 0.75rem;
-  border: 2px solid transparent;
-  border-radius: 6px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: center;
-  cursor: pointer;
-  transition: border-color 0.2s ease-in-out, background-color 0.2s ease-in-out;
-}
-
-#core-concepts li button:hover {
-  background-color: #1b082f;
-}
-
-#core-concepts li.selected button {
-  border-color: #7925d3;
-  background-color: #1b082f;
-}
-
-#core-concepts li img {
-  width: 6rem;
-  object-fit: cover;
-}
-
-#core-concepts li h3 {
-  margin: 0.5rem 0;
-}
-
-#core-concepts li p {
-  font-size: 0.9rem;
-}
-
-#core-concepts li .instructor {
-  margin: 0;
-  color: #a18aba;
-}
-
-#core-concepts li .meta {
-  margin: 0.25rem 0;
-  font-size: 0.8rem;
-  color: #8964b0;
-}
-
-#core-concepts li .status {
-  display: inline-block;
-  padding: 0.1rem 0.6rem;
-  border-radius: 999px;
-  font-family: "Roboto Condensed", sans-serif;
-  font-size: 0.75rem;
-  background-color: #2f1d43;
-  color: #ebe7ef;
-}
-
-#core-concepts li .status.open {
-  background-color: #7925d3;
-}
-
-#core-concepts li .status.coming-soon {
-  background-color: #4b2a75;
-}
-
-#core-concepts li .status.closed {
-  color: #a18aba;
-}
-
-#core-concepts .list-state {
-  margin: 0;
-  text-align: center;
-  color: #a18aba;
-}
-
-#core-concepts .list-state p {
-  margin: 0 0 1rem 0;
-}
-
-#core-concepts .list-state.error p {
-  color: #e07a9b;
-}
-
-#core-concepts .list-state button,
-#core-concepts .list-state a {
-  display: inline-block;
-  padding: 0.5rem 1rem;
-  border: none;
-  border-radius: 6px;
-  background-color: #7925d3;
-  color: #ebe7ef;
-  font-family: "Roboto Condensed", sans-serif;
-  font-size: 1rem;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
-}
-
-#core-concepts .list-state button:hover,
-#core-concepts .list-state a:hover {
-  background-color: #8f3ff0;
-}
-
-.add-course {
-  margin: 2rem 0 0 0;
-  text-align: center;
-}
-
-.add-course a {
-  display: inline-block;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  background-color: #7925d3;
-  color: #ebe7ef;
-  font-family: "Roboto Condensed", sans-serif;
-  font-size: 1rem;
-  text-decoration: none;
-  transition: all 0.2s ease-in-out;
-}
-
-.add-course a:hover {
-  background-color: #8f3ff0;
-}
-
-#examples {
-  margin: 3rem auto;
-}
-
-#examples h2 {
-  text-align: left;
-}
-
-#examples menu {
-  margin: 1rem 0;
-  padding: 0;
-  display: flex;
-  gap: 0.5rem;
-  list-style: none;
-}
-
-#examples menu button {
-  padding: 0.5rem 1rem;
-  border: none;
-  border-radius: 6px;
-  background-color: transparent;
-  color: #a18aba;
-  font-family: "Roboto Condensed", sans-serif;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
-}
-
-#examples menu button:hover {
-  background-color: #1b082f;
-  color: #ebe7ef;
-}
-
-#examples menu button.active {
-  background-color: #7925d3;
-  color: #ebe7ef;
-}
-
-#tab-content {
-  padding: 1rem;
-  border-radius: 6px;
-  background-color: #2f1d43;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-}
-
-#tab-content h3 {
-  margin: 0;
-}
-
-#tab-content code {
-  font-size: 1rem;
-}
+:root { font-family: system-ui, sans-serif; color: #ede8f7; background: #180e27; line-height: 1.5; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #d3b7ff; }
+a:hover { color: #fff; }
+button, input, select, textarea { font: inherit; }
+button, .button { border: 0; border-radius: .5rem; padding: .6rem .9rem; color: white; background: #753bc2; cursor: pointer; text-decoration: none; display: inline-block; }
+button:hover, .button:hover { background: #8a4cda; color: white; }
+button:disabled, button[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #e6cbff; outline-offset: 2px; }
+input, select, textarea { display: block; width: 100%; margin-top: .35rem; padding: .65rem; border: 1px solid #655674; border-radius: .4rem; color: #f7f3ff; background: #211632; }
+label { display: block; font-weight: 600; }
+main { max-width: 72rem; width: calc(100% - 2rem); margin: 3rem auto; }
+h1 { font-size: 2rem; margin: .2rem 0 .75rem; }
+h2 { font-size: 1.3rem; }
+.site-header { background: #10091b; border-bottom: 1px solid #4a355d; position: relative; }
+.header-inner { max-width: 72rem; margin: auto; min-height: 5rem; padding: 1rem; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+.brand { color: white; text-decoration: none; font-weight: 800; font-size: 1.2rem; }
+nav { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+nav a { text-decoration: none; }
+nav a.active, nav a[aria-current="page"] { color: white; font-weight: bold; text-decoration: underline; text-underline-offset: .4rem; }
+.account { margin-left: auto; display: flex; gap: 1rem; align-items: center; }
+.progress { position: absolute; bottom: 0; width: 100%; height: 3px; background: linear-gradient(90deg, #a855f7, #f1c4ff, #a855f7); animation: progress 1s infinite alternate; transform-origin: left; }
+@keyframes progress { from { transform: scaleX(.1); } to { transform: scaleX(1); } }
+.panel { background: #291a3b; border: 1px solid #4d3960; border-radius: .8rem; padding: 1.5rem; box-shadow: 0 8px 30px #0f071b55; }
+.page-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.eyebrow { color: #d3b7ff; font-weight: 700; font-size: .75rem; letter-spacing: .12em; margin: 1rem 0 .5rem; text-transform: uppercase; }
+.muted { color: #c1b4d2; }
+.filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; text-align: left; }
+th, td { padding: .85rem .5rem; border-bottom: 1px solid #554365; vertical-align: top; }
+th { color: #d3c7df; }
+.sort { padding: 0; background: none; font-weight: bold; color: inherit; text-align: left; }
+.sort:hover { background: none; text-decoration: underline; }
+.row-actions, .actions { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.row-actions button { padding: .35rem .55rem; font-size: .85rem; }
+.row-actions small { display: block; max-width: 10rem; color: #d3c7df; }
+.badge { border-radius: 2rem; background: #4a3560; padding: .2rem .6rem; font-size: .85rem; }
+.list-loading { opacity: .55; }
+.pagination { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1rem; flex-wrap: wrap; }
+.course-form, .login form { display: grid; gap: 1rem; }
+.login { max-width: 28rem; margin: 5rem auto; }
+.error { color: #ffb4c6; margin: .3rem 0; }
+.toast { position: fixed; right: 1rem; top: 5.5rem; padding: 1rem; background: #7d234d; border-radius: .5rem; z-index: 3; }
+.toast button { background: transparent; padding: 0 .4rem; }
+dt { font-weight: bold; } dd { margin: 0 0 1rem; }
+@media (max-width: 640px) { .filters { grid-template-columns: 1fr; } .header-inner { gap: 1rem; } .account { margin-left: 0; } }

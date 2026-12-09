@@ -1,7 +1,7 @@
 
 
 import "./App.css";
-import { Link, Route, Routes, useNavigate } from "react-router";
+import { Link, Route, Routes, useNavigate } from "react-router-dom";
 import { useCourses } from "./hooks/useCourses.ts";
 import Header from "./components/Header/Header.tsx";
 import Examples from "./components/MainContent/Examples.tsx";
